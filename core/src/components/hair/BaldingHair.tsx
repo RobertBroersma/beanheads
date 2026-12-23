@@ -77,4 +77,4 @@ export const Front = ({ hairColor }: HairProps) => {
   )
 }
 
-export const hatScale = 0
+export const hatScale = 1
