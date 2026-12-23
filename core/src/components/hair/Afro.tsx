@@ -1,14 +1,15 @@
 import React from 'react'
 import { useTheme } from '../../themeContext'
 import { HairProps } from './types'
+import { HairUnderHat } from './HairUnderHat'
 
-export const Back = ({ hairColor }: HairProps) => {
+export const Back = ({ hairColor, hasHat }: HairProps) => {
   const { colors } = useTheme()
 
   const { base, shadow } = colors.hair[hairColor]
 
   return (
-    <>
+    <HairUnderHat hasHat={hasHat}>
       <path
         d="M833.15,369a58.35,58.35,0,0,0-35.89-54.16,58.56,58.56,0,0,0,25.82-48.77c0-27.77-19-51-44.47-56.88a59.13,59.13,0,0,0,7.51-28.9C786.12,148.1,760.55,122,729,122a55.89,55.89,0,0,0-24.2,5.49,58.35,58.35,0,0,0,.67-8.92c0-32.21-25.57-58.33-57.12-58.33a56.49,56.49,0,0,0-43.76,20.86c-1.61-30.74-26.53-55.17-57-55.17A56.9,56.9,0,0,0,497.6,56a56.93,56.93,0,0,0-50-30.07c-30.5,0-55.42,24.43-57,55.17a56.53,56.53,0,0,0-43.77-20.86c-31.53,0-57.11,26.11-57.11,58.33a59.65,59.65,0,0,0,.66,8.92A55.76,55.76,0,0,0,266.21,122c-31.54,0-57.12,26.12-57.12,58.33a59,59,0,0,0,7.51,28.9c-25.45,5.88-44.46,29.11-44.46,56.88A58.56,58.56,0,0,0,198,314.86a58.83,58.83,0,0,0-1.13,107.85,58.81,58.81,0,0,0-14.6,39c0,28.51,20.05,52.25,46.54,57.33-11.51,10.31,545.36,10.93,534.18.55,28.2-3.57,50-28.11,50-57.87a58.87,58.87,0,0,0-14.61-39A58.4,58.4,0,0,0,833.15,369ZM270.81,513.54c-.93-.52-1.89-1-2.85-1.41C268.93,511.56,270.81,513.54,270.81,513.54Z"
         fill={base}
@@ -28,17 +29,17 @@ export const Back = ({ hairColor }: HairProps) => {
         strokeMiterlimit={10}
         strokeWidth="12px"
       />
-    </>
+    </HairUnderHat>
   )
 }
 
-export const Front = ({ hairColor }: HairProps) => {
+export const Front = ({ hairColor, hasHat }: HairProps) => {
   const { colors, skin } = useTheme()
 
   const { base, shadow } = colors.hair[hairColor]
 
   return (
-    <>
+    <HairUnderHat hasHat={hasHat}>
       <path
         d="M558.42,406.88c-12.87,24-60,37.45-63.83,31.42-4.3-6.73,37.85-55.32,13.9-106.14"
         fill={skin.shadow}
@@ -66,8 +67,8 @@ export const Front = ({ hairColor }: HairProps) => {
         d="M358.88,77.15a62.84,62.84,0,0,0-18,2,52.26,52.26,0,0,0-15.47,7.06A51.64,51.64,0,0,0,313.09,98c-.84,1.18-1.8,2.31-2.53,3.58l-1.21,1.88c-.43.62-.71,1.3-1.09,2a73.25,73.25,0,0,0-4.1,8.38,28.54,28.54,0,0,1,.39-9.7c.17-.8.27-1.63.52-2.42l.74-2.36a31.32,31.32,0,0,1,1.91-4.61A39,39,0,0,1,321,79.59,39.38,39.38,0,0,1,339.89,73,32.35,32.35,0,0,1,358.88,77.15Z"
         fill={colors.white}
       />
-    </>
+    </HairUnderHat>
   )
 }
 
-export const hatScale = 0
+export const hatScale = 1
